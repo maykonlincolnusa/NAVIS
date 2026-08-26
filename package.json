@@ -1,0 +1,15 @@
+{
+  "name": "navis-edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Base edge-first para inteligência operacional de embarcações.",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

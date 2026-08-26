@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071521" />
+    <title>NAVIS · Edge Operations</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">N</span><span>NAVIS</span><small>EDGE OPERATIONS</small></div>
+        <div class="vessel-title"><span id="vessel-name">Carregando embarcação</span><small id="vessel-meta">—</small></div>
+        <div class="connection"><span class="live-dot"></span><span id="connection-label">CONECTANDO</span><small id="last-update">—</small></div>
+      </header>
+
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">VESSEL INTELLIGENCE</p>
+          <h1 id="operating-mode">—</h1>
+          <p class="subtle">Estado operacional unificado — processamento local de bordo</p>
+        </div>
+        <div class="health-orb" id="health-orb"><span id="health-score">—</span><small>SAÚDE</small></div>
+        <div class="hero-health"><span id="health-status" class="status-pill">—</span><p id="health-summary">Aguardando telemetria.</p></div>
+      </section>
+
+      <section class="kpis" aria-label="Indicadores principais">
+        <article class="panel kpi"><span>VELOCIDADE</span><strong id="speed">—</strong><small>nós</small></article>
+        <article class="panel kpi"><span>CONSUMO</span><strong id="fuel-rate">—</strong><small>L/h</small></article>
+        <article class="panel kpi"><span>EFICIÊNCIA</span><strong id="efficiency">—</strong><small>score operacional</small></article>
+        <article class="panel kpi"><span>PROPULSÃO</span><strong id="propulsion-power">—</strong><small>kW</small></article>
+        <article class="panel kpi"><span>CARGA ELÉTRICA</span><strong id="electrical-load">—</strong><small>kW</small></article>
+        <article class="panel kpi alert-kpi"><span>ALARMES ATIVOS</span><strong id="alarm-count">—</strong><small id="alarm-caption">monitorando</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel span-2">
+          <div class="panel-heading"><div><p class="eyebrow">PLANTA DE BORDO</p><h2>Propulsão e energia</h2></div><span class="tag">LIVE</span></div>
+          <div id="plant-cards" class="plant-cards"></div>
+        </article>
+        <article class="panel navigation-card">
+          <div class="panel-heading"><div><p class="eyebrow">NAVEGAÇÃO</p><h2>Posição & movimento</h2></div></div>
+          <div class="compass"><div id="heading">—°</div><small>HDG</small></div>
+          <div class="navigation-details">
+            <div><span>LATITUDE</span><strong id="latitude">—</strong></div><div><span>LONGITUDE</span><strong id="longitude">—</strong></div>
+            <div><span>COG</span><strong id="cog">—</strong></div><div><span>ROLL</span><strong id="roll">—</strong></div>
+          </div>
+        </article>
+        <article class="panel fuel-card">
+          <div class="panel-heading"><div><p class="eyebrow">COMBUSTÍVEL</p><h2>Autonomia</h2></div></div>
+          <div id="fuel-tanks"></div>
+          <p class="subtle" id="fuel-caption">—</p>
+        </article>
+        <article class="panel alarms-card">
+          <div class="panel-heading"><div><p class="eyebrow">ATENÇÃO OPERACIONAL</p><h2>Alarmes</h2></div><span id="alarm-status" class="tag">NOMINAL</span></div>
+          <div id="alarms" class="alarms"><p class="empty">Sem alarmes ativos.</p></div>
+        </article>
+        <article class="panel controls-card">
+          <div class="panel-heading"><div><p class="eyebrow">AMBIENTE DE TESTE</p><h2>Simulador de bordo</h2></div></div>
+          <label for="mode-select">MODO OPERACIONAL</label>
+          <select id="mode-select"><option>UNDERWAY</option><option>MANEUVERING</option><option>DOCKED</option></select>
+          <label for="scenario-select">CENÁRIO</label>
+          <select id="scenario-select"><option>NORMAL</option><option>HEAVY_SEA</option><option>COOLING_FAULT</option><option>FUEL_LOW</option><option>GENERATOR_FAULT</option><option>PUMP_CAVITATION</option></select>
+          <p class="subtle">Os cenários exercitam as regras de saúde e alarmes sem interferir em equipamentos reais.</p>
+        </article>
+        <article class="panel span-2 events-card">
+          <div class="panel-heading"><div><p class="eyebrow">TRILHA DE AUDITORIA</p><h2>Eventos recentes</h2></div></div>
+          <div id="events" class="events"><p class="empty">Carregando eventos...</p></div>
+        </article>
+      </section>
+      <footer>Navis Edge · fonte de dados: <span id="data-source">simulador</span> · pronto para adaptadores NMEA, J1939 e Modbus</footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
